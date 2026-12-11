@@ -44,7 +44,7 @@ h1{font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.15;margin:22px 0 12px;font-w
 .announcements{display:grid;grid-template-columns:1fr 1fr;gap:16px}.announcement-card{background:white;border:1px solid #e8e8ef;border-radius:25px;padding:22px;box-shadow:var(--shadow)}.announcement-card h3{margin:0 0 14px;font-size:1.45rem}
 footer{text-align:center;background:white;border-top:1px solid #e8e8ef;padding:35px 18px;color:var(--muted)}footer strong{display:block;color:var(--ink);font-size:1.3rem;margin-bottom:6px}
 .modal{display:none;position:fixed;inset:0;background:#17203988;z-index:50;padding:18px;overflow:auto}.modal.show{display:grid;place-items:center}.modalbox{width:min(650px,100%);background:white;border-radius:26px;padding:24px;box-shadow:0 25px 70px #1115}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}.close{border:0;background:#f8e8f0;color:var(--pink);width:40px;height:40px;border-radius:13px;font-size:22px}
-.field{display:grid;gap:7px;margin:13px 0}.field label{font-weight:800}.field input,.field textarea,.field select{width:100%;border:1px solid #dfe3ec;border-radius:13px;padding:12px;background:#fbfcff;color:var(--ink)}.field textarea{min-height:95px;resize:vertical}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.secondary{border:1px solid #e3d8e0;background:white;color:var(--pink);border-radius:13px;padding:11px 16px;font-weight:800}.hint{font-size:.92rem;color:var(--muted);line-height:1.7;background:#fff8e5;padding:12px;border-radius:13px}
+.field{display:grid;gap:7px;margin:13px 0}.field label{font-weight:800}.field input,.field textarea,.field select{width:100%;border:1px solid #dfe3ec;border-radius:13px;padding:12px;background:#fbfcff;color:var(--ink)}.field textarea{min-height:95px;resize:vertical}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.secondary{border:1px solid #e3d8e0;background:white;color:var(--pink);border-radius:13px;padding:11px 16px;font-weight:800}.hint{font-size:.92rem;color:var(--muted);line-height:1.7;background:#fff8e5;padding:12px;border-radius:13px}.manage-list{display:grid;gap:8px;margin:12px 0 18px}.manage-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #eee4eb;border-radius:13px;background:#fffafd}.manage-item span{overflow-wrap:anywhere}.delete-btn{flex:0 0 auto;border:0;border-radius:10px;padding:8px 12px;background:#fff0f0;color:#b4233b;font-weight:800}
 @media(max-width:760px){.f2{top:72%;left:3%;font-size:29px}.stars{grid-template-columns:1fr}.class-grid{grid-template-columns:1fr}.section-grid,.announcements{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.nav{padding:11px 14px}.brand{font-size:1rem}.hero{padding:48px 15px}.formrow{grid-template-columns:1fr}}
 </style>
 </head>
@@ -94,12 +94,14 @@ footer{text-align:center;background:white;border-top:1px solid #e8e8ef;padding:3
   <p class="hint" id="firstUseHint">أدخلي كلمة مرور المعلمة المعتمدة. لا تشاركيها مع الطالبات.</p>
  </div>
  <div id="adminArea" hidden>
-  <div class="field"><label>إضافة إعلان متحرك</label><input id="newAnnouncement" placeholder="اكتبي الإعلان هنا"></div>
+  <div class="field"><label>إضافة إعلان</label><input id="newAnnouncement" placeholder="اكتبي الإعلان هنا"></div>
   <button class="pill" onclick="addAnnouncement()">نشر الإعلان</button>
+  <h4>الإعلانات المنشورة</h4><div id="manageAnnouncements" class="manage-list"><div class="empty">لا توجد إعلانات.</div></div>
   <hr style="border:0;border-top:1px solid #eee;margin:20px 0">
   <h3>إضافة طالبة متميزة</h3>
   <div class="formrow"><div class="field"><label>اسم الطالبة</label><input id="studentName" placeholder="اسم الطالبة"></div><div class="field"><label>الصف</label><select id="studentGrade"><option value="1">الأول المتوسط</option><option value="2">الثاني المتوسط</option><option value="3">الثالث المتوسط</option></select></div></div>
   <button class="secondary" onclick="addStudent()">إضافة إلى النجمات</button>
+  <h4>إدارة أسماء المتميزات</h4><div class="field"><label>عرض أسماء الصف</label><select id="manageStudentGrade" onchange="renderManageLists()"><option value="1">الأول المتوسط</option><option value="2">الثاني المتوسط</option><option value="3">الثالث المتوسط</option></select></div><div id="manageStudents" class="manage-list"><div class="empty">لا توجد أسماء.</div></div>
   <hr style="border:0;border-top:1px solid #eee;margin:20px 0">
   <h3>إضافة رابط إلى قسم</h3>
   <div class="formrow"><div class="field"><label>الصف</label><select id="linkGrade"><option value="1">الأول المتوسط</option><option value="2">الثاني المتوسط</option><option value="3">الثالث المتوسط</option></select></div><div class="field"><label>القسم</label><select id="linkSection"></select></div></div>
@@ -157,10 +159,18 @@ function render(){
   } else el.textContent="ستظهر أسماء المتميزات هنا عند نشرها.";
  });
  document.getElementById("announcementsList").innerHTML=data.announcements.length?data.announcements.slice().reverse().map(a=>`<div class="resource-link">📢 ${esc(a)}</div>`).join(""):'<div class="empty">لا توجد إعلانات منشورة حاليًا.</div>';
+ if(isAdmin)renderManageLists();
  let all=[];[1,2,3].forEach(g=>sections.forEach(s=>(data.links[g][s[0]]||[]).forEach(l=>all.push({...l,g,section:s[2]}))));
  document.getElementById("latestList").innerHTML=all.length?all.slice(-5).reverse().map(l=>`<a class="resource-link" href="${esc(l.url)}" target="_blank" rel="noopener">🔗 ${esc(l.title)} <small>— ${l.section}</small></a>`).join(""):'<div class="empty">لا توجد روابط منشورة حاليًا.</div>';
- const ticker=document.getElementById("tickerTrack");const base=["🌟 شاركي إبداعكِ وكوني من نجمات المنصة","💡 تعلّمي، جرّبي، وابتكري",...data.announcements.map(a=>"📢 "+a)];ticker.innerHTML=[...base,...base].map(t=>`<span>${esc(t)}</span>`).join("");
+ const ticker=document.getElementById("tickerTrack");const base=["🌟 شاركي إبداعكِ وكوني من نجمات المنصة","💡 تعلّمي، جرّبي، وابتكري","🚀 مستقبلكِ الرقمي يبدأ من هنا"];ticker.innerHTML=[...base,...base].map(t=>`<span>${esc(t)}</span>`).join("");
  const search=document.getElementById("platformSearch");if(search&&search.value)searchPlatform(search.value);
+}
+function renderManageLists(){
+ const announcements=document.getElementById("manageAnnouncements");
+ if(announcements) announcements.innerHTML=data.announcements.length?data.announcements.map((a,i)=>`<div class="manage-item"><span>📢 ${esc(a)}</span><button class="delete-btn" onclick="deleteAnnouncement(${i})">حذف</button></div>`).join(""):'<div class="empty">لا توجد إعلانات منشورة.</div>';
+ const grade=document.getElementById("manageStudentGrade")?.value||"1";
+ const students=document.getElementById("manageStudents");
+ if(students) students.innerHTML=(data.students[grade]||[]).length?data.students[grade].map((n,i)=>`<div class="manage-item"><span>✦ ${esc(n)}</span><button class="delete-btn" onclick="deleteStudent('${grade}',${i})">حذف</button></div>`).join(""):'<div class="empty">لا توجد أسماء متميزات لهذا الصف.</div>';
 }
 function searchPlatform(query){
  const box=document.getElementById("searchResults"),q=String(query||"").trim().toLowerCase();
@@ -197,12 +207,14 @@ async function loginAdmin(){
  if(!pass){alert("أدخلي كلمة المرور.");return;}
  try{
   await apiCall("POST",{action:"login",password:pass});
-  isAdmin=true;document.getElementById("loginArea").style.display="none";document.getElementById("adminArea").hidden=false;document.getElementById("adminPassword").value="";
+  isAdmin=true;document.getElementById("loginArea").style.display="none";document.getElementById("adminArea").hidden=false;document.getElementById("adminPassword").value="";renderManageLists();
  }catch(e){alert("تعذر الدخول. تحققي من كلمة المرور وحاولي مرة أخرى.");}
 }
 async function logoutAdmin(){try{await apiCall("POST",{action:"logout"});}catch(e){}isAdmin=false;closeAdmin();}
 async function addAnnouncement(){if(!isAdmin)return;let v=document.getElementById("newAnnouncement").value.trim();if(!v)return;data.announcements.push(v);document.getElementById("newAnnouncement").value="";await save();}
+async function deleteAnnouncement(i){if(!isAdmin||!Number.isInteger(i)||i<0||i>=data.announcements.length)return;if(!confirm("هل تريدين حذف هذا الإعلان؟"))return;data.announcements.splice(i,1);await save();}
 async function addStudent(){if(!isAdmin)return;let n=document.getElementById("studentName").value.trim(),g=document.getElementById("studentGrade").value;if(!n)return;data.students[g].push(n);document.getElementById("studentName").value="";await save();}
+async function deleteStudent(g,i){if(!isAdmin||!['1','2','3'].includes(g)||!Number.isInteger(i)||i<0||i>=data.students[g].length)return;if(!confirm("هل تريدين حذف اسم هذه الطالبة من قائمة المتميزات؟"))return;data.students[g].splice(i,1);await save();}
 async function addLink(){if(!isAdmin)return;let g=document.getElementById("linkGrade").value,s=document.getElementById("linkSection").value,t=document.getElementById("linkTitle").value.trim(),u=document.getElementById("linkUrl").value.trim();if(!t||!u){alert("أكملي عنوان الرابط والرابط.");return;}try{let url=new URL(u);if(!["http:","https:"].includes(url.protocol))throw 0;}catch(e){alert("أدخلي رابطًا صحيحًا يبدأ بـ https://");return;}data.links[g][s]=data.links[g][s]||[];data.links[g][s].push({title:t,url:u});document.getElementById("linkTitle").value="";document.getElementById("linkUrl").value="";await save();alert("تمت إضافة الرابط.");}
 async function saveBookUrl(){if(!isAdmin)return;const g=document.getElementById("bookGrade").value,t=document.getElementById("bookTitle").value.trim()||"الكتاب الإلكتروني",u=document.getElementById("bookUrl").value.trim();if(!u){alert("أدخلي رابط الكتاب.");return;}try{const url=new URL(u);if(!["http:","https:"].includes(url.protocol))throw 0;}catch(e){alert("أدخلي رابطًا صحيحًا يبدأ بـ https://");return;}data.books[g]={type:"url",title:t,url:u};await save();alert("تم حفظ رابط الكتاب لهذا الصف.");}
 async function uploadBookFile(){if(!isAdmin)return;const g=document.getElementById("bookGrade").value,t=document.getElementById("bookTitle").value.trim()||"الكتاب الإلكتروني",file=document.getElementById("bookFile").files[0];if(!file){alert("اختاري ملف PDF أولًا.");return;}if(file.size>4*1024*1024){alert("حجم الملف أكبر من 4 ميجابايت.");return;}const form=new FormData();form.append("grade",g);form.append("title",t);form.append("file",file);try{const r=await fetch(api,{method:"POST",body:form,credentials:"same-origin"});const out=await r.json().catch(()=>({}));if(!r.ok)throw new Error(out.error||"تعذر رفع الملف.");data.books[g]={type:"file",title:t};lastUpdated=out.updatedAt||new Date().toISOString();render();document.getElementById("bookFile").value="";alert("تم رفع الكتاب وحفظه للصف المحدد.");}catch(e){alert("لم يتم رفع الكتاب: "+e.message);}}
