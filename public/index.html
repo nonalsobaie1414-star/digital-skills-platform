@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff7fb">
+<title>منصة المهارات الرقمية</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap');
+:root{--pink:#c02e78;--pink2:#f7d9e9;--blue:#69c8dc;--blue2:#def5fa;--yellow:#f4cf63;--yellow2:#fff2c8;--ink:#26324f;--muted:#71809d;--white:#fff;--bg:#fff9fb;--shadow:0 16px 42px #8d76951a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid #e9e7ef}
+.nav{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.2rem}.brandmark{width:48px;height:48px;border-radius:17px;background:linear-gradient(135deg,var(--pink),#8b5db5);color:white;display:grid;place-items:center;font-size:25px;box-shadow:0 8px 20px #c02e7830}
+.nav-actions{display:flex;gap:10px;align-items:center}.pill{border:0;border-radius:999px;padding:11px 18px;font-weight:800;background:var(--pink);color:white}.iconbtn{width:44px;height:44px;border-radius:15px;border:1px solid #eadce7;background:white;color:var(--pink);font-size:21px}
+main{max-width:1180px;margin:auto;padding:26px 22px 70px}
+.hero{position:relative;overflow:hidden;text-align:center;padding:58px 22px 48px;border-radius:32px;background:radial-gradient(circle at 18% 25%,#f9d9e9 0,transparent 32%),radial-gradient(circle at 85% 70%,#d8f4fa 0,transparent 35%),linear-gradient(120deg,#fff7dc,#fff 55%,#fdf0f7);border:1px solid #f3e8ee}
+.hero-tag{display:inline-flex;gap:9px;align-items:center;padding:10px 20px;border-radius:999px;background:var(--yellow2);color:#806323;font-weight:800}
+h1{font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.15;margin:22px 0 12px;font-weight:900}.hero p{font-size:clamp(1.05rem,2.5vw,1.45rem);color:var(--muted);margin:0}
+.floaties{position:absolute;inset:0;pointer-events:none}.float{position:absolute;font-size:32px;animation:float 4s ease-in-out infinite}.f1{top:17%;right:8%}.f2{top:57%;left:7%;bottom:auto;animation-delay:1s;font-size:38px;filter:drop-shadow(0 5px 8px #69c8dc55)}.f3{top:20%;left:15%;animation-delay:2s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-15px) rotate(9deg)}}
+.ticker{margin:22px 0 38px;overflow:hidden;border-radius:18px;background:linear-gradient(90deg,var(--pink),#9c5eaa,var(--blue));color:white;box-shadow:var(--shadow)}
+.ticker-track{display:flex;gap:55px;white-space:nowrap;width:max-content;padding:13px 0;font-weight:800;font-size:1.05rem;animation:marquee 24s linear infinite}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.search-panel{margin:18px 0 30px;background:#fff;border:1px solid #e8e8ef;border-radius:22px;padding:18px;box-shadow:var(--shadow)}.search-panel input{width:100%;border:1px solid #dfe3ec;border-radius:14px;padding:14px 16px;background:#fbfcff;color:var(--ink)}.search-results{display:grid;gap:8px;margin-top:12px}.search-results:empty{display:none}.updated{text-align:center;color:var(--muted);font-size:.92rem;margin:-22px 0 28px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:42px 0 18px}.section-head h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:0}.section-head p{color:var(--muted);margin:5px 0 0}
+.stars{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;background:white;border:1px solid #e9e8ef;border-radius:28px;padding:16px;box-shadow:var(--shadow)}
+.starbox{border-radius:22px;padding:20px;background:var(--pink2);min-height:145px}.starbox:nth-child(2){background:var(--yellow2)}.starbox:nth-child(3){background:var(--blue2)}
+.starbox h3{margin:0 0 14px;font-size:1.15rem}.names{background:#ffffffb8;border-radius:15px;padding:13px;color:#59657c;min-height:47px;font-weight:700;overflow:hidden;white-space:nowrap;position:relative}.names-track{display:inline-flex;align-items:center;gap:34px;width:max-content;animation:namesMarquee 16s linear infinite}.names-track span{display:inline-block}@keyframes namesMarquee{from{transform:translateX(0)}to{transform:translateX(50%)}}.names:hover .names-track{animation-play-state:paused}
+.class-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.class-card{background:white;border:1px solid #e8e8ef;border-top:7px solid var(--pink);border-radius:28px;padding:25px;box-shadow:var(--shadow);transition:.25s;position:relative;overflow:hidden}
+.class-card:nth-child(2){border-top-color:var(--blue)}.class-card:nth-child(3){border-top-color:var(--yellow)}
+.class-card:hover{transform:translateY(-6px);box-shadow:0 22px 45px #6d59751f}
+.class-icon{width:62px;height:62px;border-radius:20px;background:var(--pink2);display:grid;place-items:center;font-size:30px;animation:bob 3.5s ease-in-out infinite}.class-card:nth-child(2) .class-icon{background:var(--blue2)}.class-card:nth-child(3) .class-icon{background:var(--yellow2)}
+@keyframes bob{50%{transform:translateY(-6px) rotate(4deg)}}
+.class-card h3{font-size:1.65rem;margin:20px 0 7px}.class-card p{color:var(--muted);margin:0 0 22px}.enter{border:0;background:transparent;color:var(--pink);font-weight:900;font-size:1.05rem;padding:8px 0}
+.class-view{display:none;margin-top:24px}.class-view.active{display:block;animation:appear .35s ease}@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.class-banner{border-radius:28px;padding:24px 28px;background:linear-gradient(110deg,#a52266,#9c5aa1,#69c8dc);color:white;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.class-banner h2{font-size:2rem;margin:10px 0 0}.banner-actions{display:flex;gap:9px;flex-wrap:wrap}.lightbtn{border:0;border-radius:15px;background:white;color:#92265e;font-weight:900;padding:12px 17px}
+.section-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:20px}
+.resource{background:white;border:1px solid #e7e8ef;border-radius:24px;padding:22px;box-shadow:var(--shadow);min-height:180px}
+.resource-top{display:flex;align-items:center;gap:13px}.resource-icon{width:54px;height:54px;border-radius:17px;background:var(--pink2);display:grid;place-items:center;font-size:27px}.resource:nth-child(2n) .resource-icon{background:var(--blue2)}.resource h3{font-size:1.3rem;margin:0}.resource p{color:var(--muted);margin:12px 0}.resource-list{display:grid;gap:8px}.resource-link{display:block;padding:11px 13px;border-radius:13px;background:#f8f9fc;color:#53617b;text-decoration:none;font-weight:700}.empty{padding:14px;border:1px dashed #d7ddec;border-radius:14px;color:var(--muted)}
+.panel{background:white;border:1px solid #e8e8ef;border-radius:26px;padding:23px;margin-top:24px;box-shadow:var(--shadow)}.panel h2{margin:0 0 15px;font-size:1.6rem}
+.announcements{display:grid;grid-template-columns:1fr 1fr;gap:16px}.announcement-card{background:white;border:1px solid #e8e8ef;border-radius:25px;padding:22px;box-shadow:var(--shadow)}.announcement-card h3{margin:0 0 14px;font-size:1.45rem}
+footer{text-align:center;background:white;border-top:1px solid #e8e8ef;padding:35px 18px;color:var(--muted)}footer strong{display:block;color:var(--ink);font-size:1.3rem;margin-bottom:6px}
+.modal{display:none;position:fixed;inset:0;background:#17203988;z-index:50;padding:18px;overflow:auto}.modal.show{display:grid;place-items:center}.modalbox{width:min(650px,100%);background:white;border-radius:26px;padding:24px;box-shadow:0 25px 70px #1115}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}.close{border:0;background:#f8e8f0;color:var(--pink);width:40px;height:40px;border-radius:13px;font-size:22px}
+.field{display:grid;gap:7px;margin:13px 0}.field label{font-weight:800}.field input,.field textarea,.field select{width:100%;border:1px solid #dfe3ec;border-radius:13px;padding:12px;background:#fbfcff;color:var(--ink)}.field textarea{min-height:95px;resize:vertical}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.secondary{border:1px solid #e3d8e0;background:white;color:var(--pink);border-radius:13px;padding:11px 16px;font-weight:800}.hint{font-size:.92rem;color:var(--muted);line-height:1.7;background:#fff8e5;padding:12px;border-radius:13px}
+@media(max-width:760px){.f2{top:72%;left:3%;font-size:29px}.stars{grid-template-columns:1fr}.class-grid{grid-template-columns:1fr}.section-grid,.announcements{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.nav{padding:11px 14px}.brand{font-size:1rem}.hero{padding:48px 15px}.formrow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="nav">
+ <div class="brand"><span class="brandmark">✦</span><span>منصة المهارات الرقمية<small style="display:block;color:var(--muted);font-size:.75rem;font-weight:500">إعداد وتصميم: أ. نوره شعوان</small></span></div>
+ <div class="nav-actions"><button class="iconbtn" title="دخول المعلمة" onclick="openAdmin()">♙⚙</button></div>
+</div></header>
+<main>
+<section class="hero">
+ <div class="floaties"><span class="float f1">✦</span><span class="float f3">💡</span></div>
+ <span class="hero-tag">✧ مساحة للإبداع والتعلّم</span>
+ <h1>منصة المهارات الرقمية</h1><p>نتعلم بشغف، نبدع بمهارة، ونصنع مستقبلًا رقميًا!</p>
+</section>
+<div class="ticker" aria-label="الإعلانات المتحركة"><div class="ticker-track" id="tickerTrack"><span>📢 أهلًا بمبدعات المهارات الرقمية</span><span>🌟 شاركي إبداعكِ وكوني من نجمات المنصة</span><span>💡 تعلّمي، جرّبي، وابتكري</span><span>🚀 مستقبلكِ الرقمي يبدأ من هنا</span></div></div>
+<div class="search-panel"><label for="platformSearch" style="display:block;font-weight:800;margin-bottom:9px">🔎 ابحثي في المنصة</label><input id="platformSearch" type="search" placeholder="ابحثي عن كتاب أو اختبار أو نشاط أو إعلان..." oninput="searchPlatform(this.value)"><div id="searchResults" class="search-results" aria-live="polite"></div></div><div class="updated" id="lastUpdated">آخر تحديث: لم يُحدّد بعد</div>
+<section>
+ <div class="section-head"><div><h2>✨ نجمات المهارات الرقمية</h2><p>مساحة للاحتفاء بإنجازات الطالبات في كل صف</p></div></div>
+ <div class="stars" id="stars">
+  <div class="starbox"><h3>💗 متميزات الصف الأول المتوسط</h3><div class="names" id="stars1">ستظهر أسماء المتميزات هنا عند نشرها.</div></div>
+  <div class="starbox"><h3>💛 متميزات الصف الثاني المتوسط</h3><div class="names" id="stars2">ستظهر أسماء المتميزات هنا عند نشرها.</div></div>
+  <div class="starbox"><h3>🩵 متميزات الصف الثالث المتوسط</h3><div class="names" id="stars3">ستظهر أسماء المتميزات هنا عند نشرها.</div></div>
+ </div>
+</section>
+<section id="classes">
+ <div class="section-head"><div><h2>اختاري صفك أولًا</h2><p>لكل صف مساحته وأقسامه وروابطه الخاصة</p></div></div>
+ <div class="class-grid">
+  <article class="class-card"><div class="class-icon">📖</div><h3>الصف الأول المتوسط</h3><p>ابدئي رحلتكِ في اكتشاف المهارات الرقمية.</p><button class="enter" onclick="showClass(1)">دخول الصف ←</button></article>
+  <article class="class-card"><div class="class-icon">💻</div><h3>الصف الثاني المتوسط</h3><p>طوّري مهاراتكِ وأنجزي مشاريعكِ بثقة.</p><button class="enter" onclick="showClass(2)">دخول الصف ←</button></article>
+  <article class="class-card"><div class="class-icon">🚀</div><h3>الصف الثالث المتوسط</h3><p>انطلقي نحو أفكار رقمية أكثر إبداعًا.</p><button class="enter" onclick="showClass(3)">دخول الصف ←</button></article>
+ </div>
+</section>
+<div id="classViews"></div>
+<section class="announcements" style="margin-top:36px">
+ <div class="announcement-card"><h3>📣 إعلانات المعلمة</h3><div id="announcementsList" class="resource-list"><div class="empty">لا توجد إعلانات منشورة حاليًا.</div></div></div>
+ <div class="announcement-card"><h3>🕒 أحدث الإضافات</h3><div id="latestList" class="resource-list"><div class="empty">لا توجد روابط منشورة حاليًا.</div></div></div>
+</section>
+</main>
+<footer><strong>بمهاراتنا الرقمية نصنع المستقبل</strong>إعداد وتصميم: أ. نوره شعوان</footer>
+
+<div class="modal" id="adminModal"><div class="modalbox">
+ <div class="modalhead"><h2>⚙ لوحة المعلمة</h2><button class="close" onclick="closeAdmin()">×</button></div>
+ <div id="loginArea">
+  <p>دخول خاص بالمعلمة لإدارة محتوى المنصة.</p>
+  <div class="field"><label id="passwordLabel">كلمة المرور</label><input id="adminPassword" type="password" placeholder="أدخلي كلمة المرور"></div>
+  <button class="pill" onclick="loginAdmin()">دخول</button>
+  <p class="hint" id="firstUseHint">أدخلي كلمة مرور المعلمة المعتمدة. لا تشاركيها مع الطالبات.</p>
+ </div>
+ <div id="adminArea" hidden>
+  <div class="field"><label>إضافة إعلان متحرك</label><input id="newAnnouncement" placeholder="اكتبي الإعلان هنا"></div>
+  <button class="pill" onclick="addAnnouncement()">نشر الإعلان</button>
+  <hr style="border:0;border-top:1px solid #eee;margin:20px 0">
+  <h3>إضافة طالبة متميزة</h3>
+  <div class="formrow"><div class="field"><label>اسم الطالبة</label><input id="studentName" placeholder="اسم الطالبة"></div><div class="field"><label>الصف</label><select id="studentGrade"><option value="1">الأول المتوسط</option><option value="2">الثاني المتوسط</option><option value="3">الثالث المتوسط</option></select></div></div>
+  <button class="secondary" onclick="addStudent()">إضافة إلى النجمات</button>
+  <hr style="border:0;border-top:1px solid #eee;margin:20px 0">
+  <h3>إضافة رابط إلى قسم</h3>
+  <div class="formrow"><div class="field"><label>الصف</label><select id="linkGrade"><option value="1">الأول المتوسط</option><option value="2">الثاني المتوسط</option><option value="3">الثالث المتوسط</option></select></div><div class="field"><label>القسم</label><select id="linkSection"></select></div></div>
+  <div class="field"><label>عنوان الرابط</label><input id="linkTitle" placeholder="مثال: نشاط تفاعلي"></div>
+  <div class="field"><label>الرابط</label><input id="linkUrl" placeholder="https://..."></div>
+  <button class="secondary" onclick="addLink()">إضافة الرابط</button>
+  <hr style="border:0;border-top:1px solid #eee;margin:20px 0">
+  <h3>📖 إدارة الكتاب الإلكتروني</h3>
+  <div class="field"><label>الصف</label><select id="bookGrade"><option value="1">الأول المتوسط</option><option value="2">الثاني المتوسط</option><option value="3">الثالث المتوسط</option></select></div>
+  <div class="field"><label>عنوان الكتاب</label><input id="bookTitle" placeholder="مثال: كتاب المهارات الرقمية"></div>
+  <div class="field"><label>رابط الكتاب (اختياري)</label><input id="bookUrl" placeholder="https://..."></div>
+  <button class="secondary" onclick="saveBookUrl()">حفظ رابط الكتاب</button>
+  <div class="field"><label>أو ارفعي ملف الكتاب PDF (حتى 4 ميجابايت)</label><input id="bookFile" type="file" accept="application/pdf,.pdf"></div>
+  <button class="secondary" onclick="uploadBookFile()">رفع ملف الكتاب</button>
+  <button class="secondary" onclick="deleteBook()">حذف كتاب هذا الصف</button>
+  <p class="hint">يمكن تخصيص كتاب مستقل لكل صف. عند رفع ملف PDF سيُحفظ على المنصة ويظهر للطالبات كرابط لفتح الكتاب.</p>
+  <div class="admin-actions"><button class="secondary" onclick="logoutAdmin()">تسجيل الخروج</button></div>
+ </div>
+</div></div>
+<script>
+const sections=[
+ ["discover","🧭","اكتشافاتي الرقمية","روابط وأنشطة تساعدكِ على استكشاف العالم الرقمي."],
+ ["padlet","📁","تسليم المشاريع – Padlet","روابط لوحات المشاريع؛ يتم التسليم في Padlet خارج المنصة."],
+ ["tests","📋","الاختبارات الإلكترونية","روابط الاختبارات الخارجية منظمة حسب الوحدة الدراسية."],
+ ["evaluate","🎮","قيّمي تعلمك","روابط الألعاب والمسابقات والتحديات الأسبوعية."],
+ ["enrich","💡","الأعمال الإثرائية","مصادر وأنشطة وفيديوهات تعليمية تعزّز تعلّمكِ."]
+];
+
+let data={students:{"1":[],"2":[],"3":[]},announcements:[],links:{"1":{},"2":{},"3":{}},books:{"1":null,"2":null,"3":null}};
+let isAdmin=false;
+let lastUpdated=null;
+const api="/.netlify/functions/api";
+async function apiCall(method,body){
+ const r=await fetch(api,{method,headers:{"Content-Type":"application/json"},credentials:"same-origin",body:body?JSON.stringify(body):undefined});
+ const payload=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(payload.error||"تعذر الاتصال بالخادم.");
+ return payload;
+}
+async function loadData(){
+ try{const result=await apiCall("GET");data=result.data||data;data.books ||= {"1":null,"2":null,"3":null};lastUpdated=result.updatedAt||null;render();}
+ catch(e){console.error(e);document.getElementById("announcementsList").innerHTML='<div class="empty">تعذر تحميل المحتوى الآن. يرجى تحديث الصفحة لاحقًا.</div>';}
+}
+async function save(){
+ try{const result=await apiCall("PUT",{data});lastUpdated=result.updatedAt||new Date().toISOString();render();}
+ catch(e){alert("لم يتم حفظ التعديل: "+e.message);}
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){
+ document.getElementById("lastUpdated").textContent=lastUpdated?"آخر تحديث: "+new Date(lastUpdated).toLocaleString("ar-SA",{dateStyle:"medium",timeStyle:"short"}):"لم تتم إضافة تحديثات بعد";
+ [1,2,3].forEach(g=>{
+  const el=document.getElementById("stars"+g);
+  if(data.students[g]&&data.students[g].length){
+    const names=data.students[g].map(n=>`<span>✦ ${esc(n)}</span>`).join("");
+    el.innerHTML=`<div class="names-track">${names}${names}</div>`;
+  } else el.textContent="ستظهر أسماء المتميزات هنا عند نشرها.";
+ });
+ document.getElementById("announcementsList").innerHTML=data.announcements.length?data.announcements.slice().reverse().map(a=>`<div class="resource-link">📢 ${esc(a)}</div>`).join(""):'<div class="empty">لا توجد إعلانات منشورة حاليًا.</div>';
+ let all=[];[1,2,3].forEach(g=>sections.forEach(s=>(data.links[g][s[0]]||[]).forEach(l=>all.push({...l,g,section:s[2]}))));
+ document.getElementById("latestList").innerHTML=all.length?all.slice(-5).reverse().map(l=>`<a class="resource-link" href="${esc(l.url)}" target="_blank" rel="noopener">🔗 ${esc(l.title)} <small>— ${l.section}</small></a>`).join(""):'<div class="empty">لا توجد روابط منشورة حاليًا.</div>';
+ const ticker=document.getElementById("tickerTrack");const base=["🌟 شاركي إبداعكِ وكوني من نجمات المنصة","💡 تعلّمي، جرّبي، وابتكري",...data.announcements.map(a=>"📢 "+a)];ticker.innerHTML=[...base,...base].map(t=>`<span>${esc(t)}</span>`).join("");
+ const search=document.getElementById("platformSearch");if(search&&search.value)searchPlatform(search.value);
+}
+function searchPlatform(query){
+ const box=document.getElementById("searchResults"),q=String(query||"").trim().toLowerCase();
+ if(!q){box.innerHTML="";return;}
+ const hits=[];
+ [1,2,3].forEach(g=>{
+  const grade=["","الأول المتوسط","الثاني المتوسط","الثالث المتوسط"][g];
+  const book=data.books?.[g];
+  if(book&&(`${book.title||"الكتاب الإلكتروني"} كتاب إلكتروني ${grade}`).toLowerCase().includes(q)){
+   const href=book.type==="file"?`${api}?book=${g}`:book.url;
+   hits.push(`<a class="resource-link" href="${esc(href)}" target="_blank" rel="noopener">📖 ${esc(book.title||"الكتاب الإلكتروني")} — ${grade}</a>`);
+  }
+  sections.forEach(sec=>(data.links?.[g]?.[sec[0]]||[]).forEach(item=>{
+   if(`${item.title} ${sec[2]} ${grade}`.toLowerCase().includes(q))hits.push(`<a class="resource-link" href="${esc(item.url)}" target="_blank" rel="noopener">🔗 ${esc(item.title)} — ${grade} · ${sec[2]}</a>`);
+  }));
+ });
+ data.announcements.forEach(a=>{if(a.toLowerCase().includes(q))hits.push(`<div class="resource-link">📢 ${esc(a)}</div>`);});
+ box.innerHTML=hits.length?hits.slice(0,20).join(""):'<div class="empty">لم نعثر على نتائج مطابقة.</div>';
+}
+function showClass(g){
+ document.querySelectorAll(".class-view").forEach(x=>x.classList.remove("active"));
+ let el=document.getElementById("view"+g);
+ if(!el){el=document.createElement("section");el.id="view"+g;el.className="class-view";el.innerHTML=`<div class="class-banner"><div><div>مساحتكِ التعليمية</div><h2>الصف ${["","الأول","الثاني","الثالث"][g]} المتوسط</h2></div><div class="banner-actions"><button class="lightbtn" onclick="document.getElementById('classes').scrollIntoView({behavior:'smooth'})">اختيار صف آخر</button><button class="lightbtn" onclick="document.getElementById('classes').scrollIntoView({behavior:'smooth'})">العودة إلى الصفوف ↗</button></div></div><div class="section-grid"><article class="resource"><div class="resource-top"><div class="resource-icon">📖</div><h3>كتابي الإلكتروني</h3></div><p>افتحي كتاب المهارات الرقمية الخاص بصفك.</p><div class="resource-list" id="book-${g}"></div></article>${sections.map(s=>`<article class="resource"><div class="resource-top"><div class="resource-icon">${s[1]}</div><h3>${s[2]}</h3></div><p>${s[3]}</p><div class="resource-list" id="links-${g}-${s[0]}"></div></article>`).join("")}</div>`;
+ document.getElementById("classViews").appendChild(el);}
+ const bookBox=document.getElementById(`book-${g}`);const book=data.books?.[g];
+ if(bookBox) bookBox.innerHTML=book?(book.type==="file"?`<a class="resource-link" href="${api}?book=${g}" target="_blank" rel="noopener">📘 ${esc(book.title||"فتح الكتاب الإلكتروني")}</a>`:`<a class="resource-link" href="${esc(book.url)}" target="_blank" rel="noopener">📘 ${esc(book.title||"فتح الكتاب الإلكتروني")}</a>`):'<div class="empty">لم يُضف كتاب لهذا الصف بعد.</div>';
+ sections.forEach(s=>{const box=document.getElementById(`links-${g}-${s[0]}`);const items=(data.links[g]&&data.links[g][s[0]])||[];box.innerHTML=items.length?items.map(l=>`<a class="resource-link" href="${esc(l.url)}" target="_blank" rel="noopener">↗ ${esc(l.title)}</a>`).join(""):'<div class="empty">لم تُنشر روابط في هذا القسم لهذا الصف بعد.</div>';});
+ el.classList.add("active");el.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function openAdmin(){document.getElementById("adminModal").classList.add("show");document.getElementById("adminArea").hidden=!isAdmin;document.getElementById("loginArea").style.display=isAdmin?"none":"block";document.getElementById("linkSection").innerHTML=sections.map(s=>`<option value="${s[0]}">${s[2]}</option>`).join("");}
+function closeAdmin(){document.getElementById("adminModal").classList.remove("show")}
+async function loginAdmin(){
+ const pass=document.getElementById("adminPassword").value;
+ if(!pass){alert("أدخلي كلمة المرور.");return;}
+ try{
+  await apiCall("POST",{action:"login",password:pass});
+  isAdmin=true;document.getElementById("loginArea").style.display="none";document.getElementById("adminArea").hidden=false;document.getElementById("adminPassword").value="";
+ }catch(e){alert("تعذر الدخول. تحققي من كلمة المرور وحاولي مرة أخرى.");}
+}
+async function logoutAdmin(){try{await apiCall("POST",{action:"logout"});}catch(e){}isAdmin=false;closeAdmin();}
+async function addAnnouncement(){if(!isAdmin)return;let v=document.getElementById("newAnnouncement").value.trim();if(!v)return;data.announcements.push(v);document.getElementById("newAnnouncement").value="";await save();}
+async function addStudent(){if(!isAdmin)return;let n=document.getElementById("studentName").value.trim(),g=document.getElementById("studentGrade").value;if(!n)return;data.students[g].push(n);document.getElementById("studentName").value="";await save();}
+async function addLink(){if(!isAdmin)return;let g=document.getElementById("linkGrade").value,s=document.getElementById("linkSection").value,t=document.getElementById("linkTitle").value.trim(),u=document.getElementById("linkUrl").value.trim();if(!t||!u){alert("أكملي عنوان الرابط والرابط.");return;}try{let url=new URL(u);if(!["http:","https:"].includes(url.protocol))throw 0;}catch(e){alert("أدخلي رابطًا صحيحًا يبدأ بـ https://");return;}data.links[g][s]=data.links[g][s]||[];data.links[g][s].push({title:t,url:u});document.getElementById("linkTitle").value="";document.getElementById("linkUrl").value="";await save();alert("تمت إضافة الرابط.");}
+async function saveBookUrl(){if(!isAdmin)return;const g=document.getElementById("bookGrade").value,t=document.getElementById("bookTitle").value.trim()||"الكتاب الإلكتروني",u=document.getElementById("bookUrl").value.trim();if(!u){alert("أدخلي رابط الكتاب.");return;}try{const url=new URL(u);if(!["http:","https:"].includes(url.protocol))throw 0;}catch(e){alert("أدخلي رابطًا صحيحًا يبدأ بـ https://");return;}data.books[g]={type:"url",title:t,url:u};await save();alert("تم حفظ رابط الكتاب لهذا الصف.");}
+async function uploadBookFile(){if(!isAdmin)return;const g=document.getElementById("bookGrade").value,t=document.getElementById("bookTitle").value.trim()||"الكتاب الإلكتروني",file=document.getElementById("bookFile").files[0];if(!file){alert("اختاري ملف PDF أولًا.");return;}if(file.size>4*1024*1024){alert("حجم الملف أكبر من 4 ميجابايت.");return;}const form=new FormData();form.append("grade",g);form.append("title",t);form.append("file",file);try{const r=await fetch(api,{method:"POST",body:form,credentials:"same-origin"});const out=await r.json().catch(()=>({}));if(!r.ok)throw new Error(out.error||"تعذر رفع الملف.");data.books[g]={type:"file",title:t};lastUpdated=out.updatedAt||new Date().toISOString();render();document.getElementById("bookFile").value="";alert("تم رفع الكتاب وحفظه للصف المحدد.");}catch(e){alert("لم يتم رفع الكتاب: "+e.message);}}
+async function deleteBook(){if(!isAdmin)return;const g=document.getElementById("bookGrade").value;if(!confirm("هل تريدين حذف كتاب هذا الصف؟"))return;try{const r=await fetch(`${api}?book=${g}`,{method:"DELETE",credentials:"same-origin"});const out=await r.json().catch(()=>({}));if(!r.ok)throw new Error(out.error||"تعذر الحذف.");data.books[g]=null;lastUpdated=out.updatedAt||new Date().toISOString();await save();alert("تم حذف كتاب هذا الصف.");}catch(e){alert("تعذر حذف الكتاب: "+e.message);}}
+loadData();
+
+</script>
+</body></html>
