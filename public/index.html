@@ -79,14 +79,7 @@ footer{text-align:center;background:white;border-top:1px solid #e8e8ef;padding:3
  </div>
 </section>
 <div id="classViews"></div>
-<section class="challenge-wrap" id="digitalChallenge">
- <div class="challenge-card">
-  <div class="challenge-title"><div class="badge">🧠</div><div><h2>تحدّي العقل الرقمي</h2><p>فكّري، اختاري الإجابة، واكتشفي رصيدكِ من النقاط.</p></div></div>
-  <div class="challenge-form"><select id="challengeGrade" aria-label="اختاري الصف"><option value="1">الصف الأول المتوسط</option><option value="2">الصف الثاني المتوسط</option><option value="3">الصف الثالث المتوسط</option></select><input id="challengeName" maxlength="80" placeholder="اسم الطالبة"><input id="challengeClass" maxlength="30" placeholder="الفصل (مثال: 1/أ)"></div>
-  <div id="challengeList"><div class="empty">لا توجد تحديات منشورة حاليًا.</div></div>
- </div>
- <div class="leaderboard"><h3 style="margin:0">🏆 أفضل 10 متصدرات</h3><p style="margin:5px 0;color:var(--muted)">تُعرض أفضل عشر طالبات بشكل مستقل لكل صف.</p><div class="leader-tabs"><button class="active" onclick="showLeaderboard('1',this)">الأول المتوسط</button><button onclick="showLeaderboard('2',this)">الثاني المتوسط</button><button onclick="showLeaderboard('3',this)">الثالث المتوسط</button></div><div id="leaderboardList" class="leader-list"><div class="empty">لا توجد نتائج حتى الآن.</div></div></div>
-</section>
+
 <section class="announcements" style="margin-top:36px">
  <div class="announcement-card"><h3>📣 إعلانات المعلمة</h3><div id="announcementsList" class="resource-list"><div class="empty">لا توجد إعلانات منشورة حاليًا.</div></div></div>
 </section>
@@ -225,12 +218,12 @@ function searchPlatform(query){
 function showClass(g){
  document.querySelectorAll(".class-view").forEach(x=>x.classList.remove("active"));
  let el=document.getElementById("view"+g);
- if(!el){el=document.createElement("section");el.id="view"+g;el.className="class-view";el.innerHTML=`<div class="class-banner"><div><div>مساحتكِ التعليمية</div><h2>الصف ${["","الأول","الثاني","الثالث"][g]} المتوسط</h2></div><div class="banner-actions"><button class="lightbtn" onclick="document.getElementById('classes').scrollIntoView({behavior:'smooth'})">اختيار صف آخر</button><button class="lightbtn" onclick="document.getElementById('classes').scrollIntoView({behavior:'smooth'})">العودة إلى الصفوف ↗</button></div></div><div class="section-grid"><article class="resource"><div class="resource-top"><div class="resource-icon">📖</div><h3>كتابي الإلكتروني</h3></div><p>افتحي كتاب المهارات الرقمية الخاص بصفك.</p><div class="resource-list" id="book-${g}"></div></article>${sections.map(s=>`<article class="resource"><div class="resource-top"><div class="resource-icon">${s[1]}</div><h3>${s[2]}</h3></div><p>${s[3]}</p><div class="resource-list" id="links-${g}-${s[0]}"></div></article>`).join("")}</div>`;
+ if(!el){el=document.createElement("section");el.id="view"+g;el.className="class-view";el.innerHTML=`<div class="class-banner"><div><div>مساحتكِ التعليمية</div><h2>الصف ${["","الأول","الثاني","الثالث"][g]} المتوسط</h2></div><div class="banner-actions"><button class="lightbtn" onclick="document.getElementById('classes').scrollIntoView({behavior:'smooth'})">اختيار صف آخر</button><button class="lightbtn" onclick="document.getElementById('classes').scrollIntoView({behavior:'smooth'})">العودة إلى الصفوف ↗</button></div></div><div class="section-grid"><article class="resource"><div class="resource-top"><div class="resource-icon">📖</div><h3>كتابي الإلكتروني</h3></div><p>افتحي كتاب المهارات الرقمية الخاص بصفك.</p><div class="resource-list" id="book-${g}"></div></article>${sections.map(s=>`<article class="resource"><div class="resource-top"><div class="resource-icon">${s[1]}</div><h3>${s[2]}</h3></div><p>${s[3]}</p><div class="resource-list" id="links-${g}-${s[0]}"></div></article>`).join("")}</div><section class="challenge-wrap"><div class="challenge-card"><div class="challenge-title"><div class="badge">🧠</div><div><h2>تحديات الصف ${["","الأول","الثاني","الثالث"][g]} المتوسط</h2><p>هذه التحديات خاصة بطالبات هذا الصف فقط.</p></div></div><div class="challenge-form"><input id="challengeName-${g}" maxlength="80" placeholder="اسم الطالبة"><input id="challengeClass-${g}" maxlength="30" placeholder="الفصل (مثال: 1/أ)"></div><div id="challengeList-${g}"><div class="empty">لا توجد تحديات منشورة حاليًا.</div></div></div><div class="leaderboard"><h3 style="margin:0">🏆 متصدرات الصف ${["","الأول","الثاني","الثالث"][g]} المتوسط</h3><p style="margin:5px 0;color:var(--muted)">نتائج هذا الصف مستقلة ولا تختلط بنتائج الصفوف الأخرى.</p><div id="leaderboardList-${g}" class="leader-list"><div class="empty">لا توجد نتائج حتى الآن.</div></div></div></section>`;
  document.getElementById("classViews").appendChild(el);}
  const bookBox=document.getElementById(`book-${g}`);const book=data.books?.[g];
  if(bookBox) bookBox.innerHTML=book?(book.type==="file"?`<a class="resource-link" href="${api}?book=${g}" target="_blank" rel="noopener">📘 ${esc(book.title||"فتح الكتاب الإلكتروني")}</a>`:`<a class="resource-link" href="${esc(book.url)}" target="_blank" rel="noopener">📘 ${esc(book.title||"فتح الكتاب الإلكتروني")}</a>`):'<div class="empty">لم يُضف كتاب لهذا الصف بعد.</div>';
  sections.forEach(s=>{const box=document.getElementById(`links-${g}-${s[0]}`);const items=(data.links[g]&&data.links[g][s[0]])||[];box.innerHTML=items.length?items.map(l=>`<a class="resource-link" href="${esc(l.url)}" target="_blank" rel="noopener">↗ ${esc(l.title)}</a>`).join(""):'<div class="empty">لم تُنشر روابط في هذا القسم لهذا الصف بعد.</div>';});
- el.classList.add("active");el.scrollIntoView({behavior:"smooth",block:"start"});
+ el.classList.add("active");renderChallenges(String(g));refreshLeaderboard(String(g));el.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function openAdmin(){document.getElementById("adminModal").classList.add("show");document.getElementById("adminArea").hidden=!isAdmin;document.getElementById("loginArea").style.display=isAdmin?"none":"block";document.getElementById("linkSection").innerHTML=sections.map(s=>`<option value="${s[0]}">${s[2]}</option>`).join("");const manageSection=document.getElementById("manageLinkSection");if(manageSection)manageSection.innerHTML=sections.map(s=>`<option value="${s[0]}">${s[2]}</option>`).join("");if(isAdmin){renderManageLists();refreshAdminChallenges();}}
 function closeAdmin(){document.getElementById("adminModal").classList.remove("show")}
@@ -253,36 +246,33 @@ async function saveBookUrl(){if(!isAdmin)return;const g=document.getElementById(
 async function uploadBookFile(){if(!isAdmin)return;const g=document.getElementById("bookGrade").value,t=document.getElementById("bookTitle").value.trim()||"الكتاب الإلكتروني",file=document.getElementById("bookFile").files[0];if(!file){alert("اختاري ملف PDF أولًا.");return;}if(file.size>4*1024*1024){alert("حجم الملف أكبر من 4 ميجابايت.");return;}const form=new FormData();form.append("grade",g);form.append("title",t);form.append("file",file);try{const r=await fetch(api,{method:"POST",body:form,credentials:"same-origin"});const out=await r.json().catch(()=>({}));if(!r.ok)throw new Error(out.error||"تعذر رفع الملف.");data.books[g]={type:"file",title:t};lastUpdated=out.updatedAt||new Date().toISOString();render();document.getElementById("bookFile").value="";alert("تم رفع الكتاب وحفظه للصف المحدد.");}catch(e){alert("لم يتم رفع الكتاب: "+e.message);}}
 async function deleteBook(){if(!isAdmin)return;const g=document.getElementById("bookGrade").value;if(!confirm("هل تريدين حذف كتاب هذا الصف؟"))return;try{const r=await fetch(`${api}?book=${g}`,{method:"DELETE",credentials:"same-origin"});const out=await r.json().catch(()=>({}));if(!r.ok)throw new Error(out.error||"تعذر الحذف.");data.books[g]=null;lastUpdated=out.updatedAt||new Date().toISOString();await save();alert("تم حذف كتاب هذا الصف.");}catch(e){alert("تعذر حذف الكتاب: "+e.message);}}
 
-let activeChallenges=[];let activeLeaderboardGrade="1";
+let activeChallenges=[];
 async function refreshChallenges(){
- try{const r=await apiCall("GET");activeChallenges=r.challenges||[];renderChallenges();await refreshLeaderboard(activeLeaderboardGrade);if(isAdmin)await refreshAdminChallenges();}
+ try{const r=await apiCall("GET");activeChallenges=r.challenges||[];["1","2","3"].forEach(g=>{renderChallenges(g);refreshLeaderboard(g);});if(isAdmin)await refreshAdminChallenges();}
  catch(e){console.error(e);}
 }
-function renderChallenges(){
- const grade=document.getElementById("challengeGrade").value;
- const items=activeChallenges.filter(c=>c.grade===grade&&c.active);
- const box=document.getElementById("challengeList");
+function renderChallenges(grade){
+ const items=activeChallenges.filter(c=>c.grade===String(grade)&&c.active);
+ const box=document.getElementById(`challengeList-${grade}`);if(!box)return;
  if(!items.length){box.innerHTML='<div class="empty">لا يوجد تحدٍّ منشور لهذا الصف حاليًا.</div>';return;}
- box.innerHTML=items.slice().reverse().map(c=>`<article class="challenge-question"><small style="color:var(--pink);font-weight:900">تحدٍّ نشط · ${esc(c.gradeLabel)}</small><h3>${esc(c.question)}</h3><div class="choice-list">${c.options.map((o,i)=>`<label class="choice"><input type="radio" name="answer-${c.id}" value="${i}"> <span>${esc(o)}</span></label>`).join("")}</div><button class="pill challenge-submit" onclick="submitChallenge('${c.id}')">إرسال الإجابة</button><div id="feedback-${c.id}" aria-live="polite"></div></article>`).join("");
+ box.innerHTML=items.slice().reverse().map(c=>`<article class="challenge-question"><small style="color:var(--pink);font-weight:900">تحدّي خاص بالصف ${esc(c.gradeLabel)}</small><h3>${esc(c.question)}</h3><div class="choice-list">${c.options.map((o,i)=>`<label class="choice"><input type="radio" name="answer-${c.id}" value="${i}"> <span>${esc(o)}</span></label>`).join("")}</div><button class="pill challenge-submit" onclick="submitChallenge('${c.id}','${grade}')">إرسال الإجابة</button><div id="feedback-${c.id}" aria-live="polite"></div></article>`).join("");
 }
-async function submitChallenge(id){
+async function submitChallenge(id,grade){
  const c=activeChallenges.find(x=>x.id===id);if(!c)return;
- const name=document.getElementById("challengeName").value.trim(),grade=document.getElementById("challengeGrade").value,klass=document.getElementById("challengeClass").value.trim();
+ const name=document.getElementById(`challengeName-${grade}`).value.trim(),klass=document.getElementById(`challengeClass-${grade}`).value.trim();
  const chosen=document.querySelector(`input[name="answer-${id}"]:checked`);const feedback=document.getElementById(`feedback-${id}`);
  if(!name||!klass){alert("اكتبي اسمكِ وفصلكِ أولًا.");return;}if(!chosen){alert("اختاري إجابة قبل الإرسال.");return;}
- const btn=feedback.previousElementSibling; if(btn)btn.disabled=true;
- try{const r=await apiCall("POST",{action:"submitAttempt",challengeId:id,name,grade,className:klass,answer:Number(chosen.value)});feedback.innerHTML=`<div class="feedback ${r.correct?'good':'bad'}">${r.correct?'🎉 إجابة صحيحة! حصلتِ على نقطة.':'🌷 ليست الإجابة الصحيحة هذه المرة.'}<br>${esc(r.explanation||'')}</div>`;document.querySelectorAll(`input[name="answer-${id}"]`).forEach(x=>x.disabled=true);if(btn)btn.textContent="تم تسجيل المحاولة";await refreshLeaderboard(grade);}
+ const btn=feedback.previousElementSibling;if(btn)btn.disabled=true;
+ try{const r=await apiCall("POST",{action:"submitAttempt",challengeId:id,name,grade:String(grade),className:klass,answer:Number(chosen.value)});feedback.innerHTML=`<div class="feedback ${r.correct?'good':'bad'}">${r.correct?'🎉 إجابة صحيحة! حصلتِ على نقطة.':'🌷 ليست الإجابة الصحيحة هذه المرة.'}<br>${esc(r.explanation||'')}</div>`;document.querySelectorAll(`input[name="answer-${id}"]`).forEach(x=>x.disabled=true);if(btn)btn.textContent="تم تسجيل المحاولة";await refreshLeaderboard(String(grade));}
  catch(e){if(btn)btn.disabled=false;feedback.innerHTML=`<div class="feedback bad">${esc(e.message||'تعذر تسجيل الإجابة.')}</div>`;}
 }
 async function refreshLeaderboard(grade){
- activeLeaderboardGrade=grade;
- try{const r=await apiCall("GET");const rows=(r.leaderboards||{})[grade]||[];const box=document.getElementById("leaderboardList");
+ try{const r=await apiCall("GET");const rows=(r.leaderboards||{})[String(grade)]||[];const box=document.getElementById(`leaderboardList-${grade}`);if(!box)return;
  if(!rows.length){box.innerHTML='<div class="empty">لا توجد نتائج لهذا الصف حتى الآن.</div>';return;}
  const medals=['🥇','🥈','🥉'];const top=rows.slice(0,3);
- box.innerHTML=`<div class="podium">${top.map((x,i)=>`<div>${medals[i]}<br>${esc(x.name)}<small>${x.points} نقطة</small></div>`).join("")}</div>${rows.map((x,i)=>`<div class="leader-row"><span class="leader-rank">${i>0&&x.points===rows[i-1].points?(rows[i-1]._rank||i):(x._rank=i+1)}</span><span><strong>${esc(x.name)}</strong><small style="display:block;color:var(--muted)">الفصل ${esc(x.className)}</small></span><span class="leader-points">${x.points} نقطة</span></div>`).join("")}`;
+ box.innerHTML=`<div class="podium">${top.map((x,i)=>`<div>${medals[i]}<br>${esc(x.name)}<small>${x.points} نقطة</small></div>`).join("")}</div>${rows.map((x,i)=>`<div class="leader-row"><span class="leader-rank">${i+1}</span><span><strong>${esc(x.name)}</strong><small style="display:block;color:var(--muted)">الفصل ${esc(x.className)}</small></span><span class="leader-points">${x.points} نقطة</span></div>`).join("")}`;
  }catch(e){console.error(e);}
 }
-function showLeaderboard(grade,button){document.querySelectorAll(".leader-tabs button").forEach(b=>b.classList.remove("active"));button.classList.add("active");refreshLeaderboard(grade);}
 async function createChallenge(){
  if(!isAdmin)return;const question=document.getElementById("newChallengeQuestion").value.trim();const options=[1,2,3,4].map(i=>document.getElementById(`challengeOption${i}`).value.trim()).filter(Boolean);const correct=Number(document.getElementById("challengeCorrect").value);const grade=document.getElementById("newChallengeGrade").value;const explanation=document.getElementById("challengeExplanation").value.trim();
  if(!question||options.length<2||!explanation){alert("أكملي السؤال وخيارين على الأقل والتوضيح.");return;}if(correct>=options.length){alert("اختاري إجابة صحيحة من الخيارات المكتملة.");return;}
