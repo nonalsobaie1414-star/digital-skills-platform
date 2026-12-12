@@ -131,6 +131,11 @@ footer{text-align:center;background:white;border-top:1px solid #e8e8ef;padding:3
   <button class="secondary" onclick="deleteBook()">حذف كتاب هذا الصف</button>
   <p class="hint">يمكن تخصيص كتاب مستقل لكل صف. عند رفع ملف PDF سيُحفظ على المنصة ويظهر للطالبات كرابط لفتح الكتاب.</p>
   <hr style="border:0;border-top:1px solid #eee;margin:20px 0">
+  <div class="admin-challenges" style="border-color:#f1d6a5;background:#fffaf0">
+   <h3>🏆 إدارة المتصدرات</h3>
+   <p class="hint">يمكنك تصفير نتائج صف محدد أو جميع الصفوف عند بداية فصل دراسي جديد. تبقى التحديات المنشورة كما هي، وتُحذف نقاط ومحاولات الطالبات في الصف المختار.</p>
+   <div class="formrow"><div class="field"><label for="resetLeaderGrade">الصف</label><select id="resetLeaderGrade"><option value="1">الأول المتوسط</option><option value="2">الثاني المتوسط</option><option value="3">الثالث المتوسط</option><option value="all">جميع الصفوف</option></select></div><div class="field" style="display:flex;align-items:end"><button class="delete-btn" style="width:100%;padding:12px" onclick="resetLeaderboards()">تصفير المتصدرات</button></div></div>
+  </div>
   <div class="admin-challenges"><h3>🧠 إنشاء تحدّي العقل الرقمي</h3>
    <div class="field"><label>السؤال</label><textarea id="newChallengeQuestion" maxlength="500" placeholder="اكتبي السؤال هنا"></textarea></div>
    <div class="formrow"><div class="field"><label>الخيار الأول</label><input id="challengeOption1" maxlength="180"></div><div class="field"><label>الخيار الثاني</label><input id="challengeOption2" maxlength="180"></div></div>
@@ -286,6 +291,15 @@ async function createChallenge(){
 }
 async function refreshAdminChallenges(){const box=document.getElementById("adminChallengeList");if(!box)return;try{const r=await apiCall("GET",null,"?admin=1");const list=r.adminChallenges||[];box.innerHTML=list.length?list.slice().reverse().map(c=>`<div class="manage-item"><span><strong>${esc(c.question)}</strong><br><small>${esc(c.gradeLabel)} · ${c.active?'منشور':'منتهي'}</small></span>${c.active?`<button class="delete-btn" onclick="closeChallenge('${c.id}')">إنهاء</button>`:''}</div>`).join(""):'<div class="empty">لا توجد تحديات.</div>'; }catch(e){box.innerHTML='<div class="empty">تعذر تحميل إدارة التحديات.</div>';}}
 async function closeChallenge(id){if(!isAdmin||!confirm("إنهاء هذا التحدي؟ لن تستقبل المنصة إجابات جديدة عليه."))return;try{await apiCall("POST",{action:"closeChallenge",challengeId:id});await refreshChallenges();}catch(e){alert(e.message);}}
+async function resetLeaderboards(){
+ if(!isAdmin)return;
+ const grade=document.getElementById("resetLeaderGrade").value;
+ const label=({"1":"الصف الأول المتوسط","2":"الصف الثاني المتوسط","3":"الصف الثالث المتوسط","all":"جميع الصفوف"})[grade];
+ if(!confirm(`تنبيه: سيتم حذف نقاط ومحاولات ${label} نهائيًا، مع الإبقاء على التحديات المنشورة. هل تريدين المتابعة؟`))return;
+ if(!confirm("تأكيد أخير: لا يمكن استعادة النتائج بعد تصفيرها. هل أنتِ متأكدة؟"))return;
+ try{const r=await apiCall("POST",{action:"resetLeaderboards",grade});await refreshLeaderboard(activeLeaderboardGrade);alert(`تم تصفير متصدرات ${label} بنجاح. حُذفت ${r.removed} مشاركة.`);}
+ catch(e){alert("تعذر تصفير المتصدرات: "+e.message);}
+}
 
 loadData();
 

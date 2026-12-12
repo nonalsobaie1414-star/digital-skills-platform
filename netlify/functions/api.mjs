@@ -135,6 +135,16 @@ export default async (request) => {
     await store.setJSON("challenges", challenges);
     return json({ ok: true });
   }
+  if (request.method === "POST" && body.action === "resetLeaderboards") {
+    if (!secret || !validSession(request, secret)) return json({ error: "يلزم دخول المعلمة." }, 401);
+    const grade = String(body.grade || "all");
+    if (!["1", "2", "3", "all"].includes(grade)) return json({ error: "اختيار الصف غير صالح." }, 400);
+    const attempts = await store.get("challenge-attempts", { type: "json" }) || [];
+    const remaining = grade === "all" ? [] : attempts.filter(a => a.grade !== grade);
+    await store.setJSON("challenge-attempts", remaining);
+    await store.set("updated-at", updatedAt);
+    return json({ ok: true, removed: attempts.length - remaining.length, grade, updatedAt });
+  }
   if (request.method === "POST" && body.action === "submitAttempt") {
     const challengeId = String(body.challengeId || ""), grade = String(body.grade || "");
     const name = String(body.name || "").trim().replace(/\s+/g, " ").slice(0, 80);
