@@ -45,7 +45,8 @@ h1{font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.15;margin:22px 0 12px;font-w
 footer{text-align:center;background:white;border-top:1px solid #e8e8ef;padding:35px 18px;color:var(--muted)}footer strong{display:block;color:var(--ink);font-size:1.3rem;margin-bottom:6px}
 .modal{display:none;position:fixed;inset:0;background:#17203988;z-index:50;padding:18px;overflow:auto}.modal.show{display:grid;place-items:center}.modalbox{width:min(650px,100%);background:white;border-radius:26px;padding:24px;box-shadow:0 25px 70px #1115}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}.close{border:0;background:#f8e8f0;color:var(--pink);width:40px;height:40px;border-radius:13px;font-size:22px}
 .field{display:grid;gap:7px;margin:13px 0}.field label{font-weight:800}.field input,.field textarea,.field select{width:100%;border:1px solid #dfe3ec;border-radius:13px;padding:12px;background:#fbfcff;color:var(--ink)}.field textarea{min-height:95px;resize:vertical}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.secondary{border:1px solid #e3d8e0;background:white;color:var(--pink);border-radius:13px;padding:11px 16px;font-weight:800}.hint{font-size:.92rem;color:var(--muted);line-height:1.7;background:#fff8e5;padding:12px;border-radius:13px}.manage-list{display:grid;gap:8px;margin:12px 0 18px}.manage-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #eee4eb;border-radius:13px;background:#fffafd}.manage-item span{overflow-wrap:anywhere}.delete-btn{flex:0 0 auto;border:0;border-radius:10px;padding:8px 12px;background:#fff0f0;color:#b4233b;font-weight:800}
-@media(max-width:760px){.f2{top:72%;left:3%;font-size:29px}.stars{grid-template-columns:1fr}.class-grid{grid-template-columns:1fr}.section-grid,.announcements{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.nav{padding:11px 14px}.brand{font-size:1rem}.hero{padding:48px 15px}.formrow{grid-template-columns:1fr}}
+.challenge-wrap{margin:34px 0 10px}.challenge-card{background:linear-gradient(135deg,#fff 0%,#fff5fa 55%,#eefaff 100%);border:1px solid #f0dce8;border-radius:28px;padding:24px;box-shadow:var(--shadow)}.challenge-title{display:flex;align-items:center;gap:12px}.challenge-title .badge{width:58px;height:58px;border-radius:19px;background:var(--yellow2);display:grid;place-items:center;font-size:30px}.challenge-title h2{margin:0;font-size:clamp(1.5rem,4vw,2rem)}.challenge-title p{margin:5px 0 0;color:var(--muted)}.challenge-form{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.challenge-form input,.challenge-form select{min-width:0;width:100%;padding:12px;border:1px solid #e1dce8;border-radius:13px;background:#fff}.challenge-question{background:#fff;border:1px solid #eee3ec;border-radius:20px;padding:18px;margin-top:14px}.challenge-question h3{margin:0 0 14px}.choice-list{display:grid;gap:9px}.choice{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid #e8e4ed;border-radius:13px;background:#fbfcff;cursor:pointer}.choice:has(input:checked){border-color:var(--pink);background:#fff2f8}.challenge-submit{margin-top:15px}.feedback{padding:13px 15px;border-radius:14px;margin-top:13px;font-weight:800}.feedback.good{background:#e9f8ee;color:#167342}.feedback.bad{background:#fff1e8;color:#9a4b20}.leaderboard{margin-top:18px;background:white;border:1px solid #e8e8ef;border-radius:22px;padding:18px}.leader-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.leader-tabs button{border:1px solid #eadce7;background:#fff;border-radius:999px;padding:9px 15px;color:var(--pink);font-weight:800}.leader-tabs button.active{background:var(--pink);color:#fff}.leader-list{display:grid;gap:8px}.leader-row{display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:center;padding:11px 13px;border-radius:14px;background:#faf9fc}.leader-rank{font-size:1.2rem;font-weight:900;text-align:center}.leader-points{font-weight:900;color:var(--pink)}.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.podium div{border-radius:15px;padding:13px 8px;text-align:center;background:#fff4d9;font-weight:800}.podium div:nth-child(2){background:#f2f3f7}.podium div:nth-child(3){background:#fbe9dc}.podium small{display:block;color:var(--muted);margin-top:5px}.admin-challenges{border:1px solid #f0dce8;background:#fff9fc;border-radius:18px;padding:16px;margin:18px 0}.admin-challenges input,.admin-challenges textarea,.admin-challenges select{width:100%;padding:11px;border:1px solid #dfe3ec;border-radius:12px;background:#fff}.admin-challenges textarea{min-height:75px}.admin-challenges .field{margin:10px 0}.challenge-admin-list{display:grid;gap:8px;margin-top:12px}
+@media(max-width:760px){.challenge-form{grid-template-columns:1fr}.podium{grid-template-columns:1fr}.f2{top:72%;left:3%;font-size:29px}.stars{grid-template-columns:1fr}.class-grid{grid-template-columns:1fr}.section-grid,.announcements{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.nav{padding:11px 14px}.brand{font-size:1rem}.hero{padding:48px 15px}.formrow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -78,9 +79,16 @@ footer{text-align:center;background:white;border-top:1px solid #e8e8ef;padding:3
  </div>
 </section>
 <div id="classViews"></div>
+<section class="challenge-wrap" id="digitalChallenge">
+ <div class="challenge-card">
+  <div class="challenge-title"><div class="badge">🧠</div><div><h2>تحدّي العقل الرقمي</h2><p>فكّري، اختاري الإجابة، واكتشفي رصيدكِ من النقاط.</p></div></div>
+  <div class="challenge-form"><select id="challengeGrade" aria-label="اختاري الصف"><option value="1">الصف الأول المتوسط</option><option value="2">الصف الثاني المتوسط</option><option value="3">الصف الثالث المتوسط</option></select><input id="challengeName" maxlength="80" placeholder="اسم الطالبة"><input id="challengeClass" maxlength="30" placeholder="الفصل (مثال: 1/أ)"></div>
+  <div id="challengeList"><div class="empty">لا توجد تحديات منشورة حاليًا.</div></div>
+ </div>
+ <div class="leaderboard"><h3 style="margin:0">🏆 أفضل 10 متصدرات</h3><p style="margin:5px 0;color:var(--muted)">تُعرض أفضل عشر طالبات بشكل مستقل لكل صف.</p><div class="leader-tabs"><button class="active" onclick="showLeaderboard('1',this)">الأول المتوسط</button><button onclick="showLeaderboard('2',this)">الثاني المتوسط</button><button onclick="showLeaderboard('3',this)">الثالث المتوسط</button></div><div id="leaderboardList" class="leader-list"><div class="empty">لا توجد نتائج حتى الآن.</div></div></div>
+</section>
 <section class="announcements" style="margin-top:36px">
  <div class="announcement-card"><h3>📣 إعلانات المعلمة</h3><div id="announcementsList" class="resource-list"><div class="empty">لا توجد إعلانات منشورة حاليًا.</div></div></div>
- <div class="announcement-card"><h3>🕒 أحدث الإضافات</h3><div id="latestList" class="resource-list"><div class="empty">لا توجد روابط منشورة حاليًا.</div></div></div>
 </section>
 </main>
 <footer><strong>بمهاراتنا الرقمية نصنع المستقبل</strong>إعداد وتصميم: أ. نوره شعوان</footer>
@@ -109,7 +117,7 @@ footer{text-align:center;background:white;border-top:1px solid #e8e8ef;padding:3
   <div class="field"><label>الرابط</label><input id="linkUrl" placeholder="https://..."></div>
   <button class="secondary" onclick="addLink()">إضافة الرابط</button>
   <h4>إدارة الروابط وحذفها</h4>
-  <p class="hint">اختاري الصف والقسم لعرض الروابط المنشورة فيه، ويمكنك حذف أي رابط مكرر أو لم تعودي بحاجة إليه. وحذفه هنا يزيله أيضًا من «أحدث الإضافات».</p>
+  <p class="hint">اختاري الصف والقسم لعرض الروابط المنشورة فيه، ويمكنك حذف أي رابط مكرر أو لم تعودي بحاجة إليه. يمكنك حذف أي رابط لم تعودي بحاجة إليه.</p>
   <div class="formrow"><div class="field"><label>الصف المراد إدارته</label><select id="manageLinkGrade" onchange="renderManageLinks()"><option value="1">الأول المتوسط</option><option value="2">الثاني المتوسط</option><option value="3">الثالث المتوسط</option></select></div><div class="field"><label>القسم المراد إدارته</label><select id="manageLinkSection" onchange="renderManageLinks()"></select></div></div>
   <div id="manageLinks" class="manage-list"><div class="empty">اختاري الصف والقسم لعرض الروابط.</div></div>
   <hr style="border:0;border-top:1px solid #eee;margin:20px 0">
@@ -122,6 +130,15 @@ footer{text-align:center;background:white;border-top:1px solid #e8e8ef;padding:3
   <button class="secondary" onclick="uploadBookFile()">رفع ملف الكتاب</button>
   <button class="secondary" onclick="deleteBook()">حذف كتاب هذا الصف</button>
   <p class="hint">يمكن تخصيص كتاب مستقل لكل صف. عند رفع ملف PDF سيُحفظ على المنصة ويظهر للطالبات كرابط لفتح الكتاب.</p>
+  <hr style="border:0;border-top:1px solid #eee;margin:20px 0">
+  <div class="admin-challenges"><h3>🧠 إنشاء تحدّي العقل الرقمي</h3>
+   <div class="field"><label>السؤال</label><textarea id="newChallengeQuestion" maxlength="500" placeholder="اكتبي السؤال هنا"></textarea></div>
+   <div class="formrow"><div class="field"><label>الخيار الأول</label><input id="challengeOption1" maxlength="180"></div><div class="field"><label>الخيار الثاني</label><input id="challengeOption2" maxlength="180"></div></div>
+   <div class="formrow"><div class="field"><label>الخيار الثالث (اختياري)</label><input id="challengeOption3" maxlength="180"></div><div class="field"><label>الخيار الرابع (اختياري)</label><input id="challengeOption4" maxlength="180"></div></div>
+   <div class="formrow"><div class="field"><label>الإجابة الصحيحة</label><select id="challengeCorrect"><option value="0">الخيار الأول</option><option value="1">الخيار الثاني</option><option value="2">الخيار الثالث</option><option value="3">الخيار الرابع</option></select></div><div class="field"><label>الصف المستهدف</label><select id="newChallengeGrade"><option value="1">الأول المتوسط</option><option value="2">الثاني المتوسط</option><option value="3">الثالث المتوسط</option></select></div></div>
+   <div class="field"><label>توضيح مختصر يظهر بعد الإجابة</label><textarea id="challengeExplanation" maxlength="500" placeholder="اكتبي توضيح الإجابة"></textarea></div>
+   <button class="secondary" onclick="createChallenge()">نشر التحدي</button><h4>التحديات المنشورة</h4><div id="adminChallengeList" class="challenge-admin-list"><div class="empty">لا توجد تحديات.</div></div>
+  </div>
   <div class="admin-actions"><button class="secondary" onclick="logoutAdmin()">تسجيل الخروج</button></div>
  </div>
 </div></div>
@@ -138,14 +155,14 @@ let data={students:{"1":[],"2":[],"3":[]},announcements:[],links:{"1":{},"2":{},
 let isAdmin=false;
 let lastUpdated=null;
 const api="/.netlify/functions/api";
-async function apiCall(method,body){
- const r=await fetch(api,{method,headers:{"Content-Type":"application/json"},credentials:"same-origin",body:body?JSON.stringify(body):undefined});
+async function apiCall(method,body,query=""){
+ const r=await fetch(api+query,{method,headers:{"Content-Type":"application/json"},credentials:"same-origin",body:body?JSON.stringify(body):undefined});
  const payload=await r.json().catch(()=>({}));
  if(!r.ok)throw new Error(payload.error||"تعذر الاتصال بالخادم.");
  return payload;
 }
 async function loadData(){
- try{const result=await apiCall("GET");data=result.data||data;data.books ||= {"1":null,"2":null,"3":null};lastUpdated=result.updatedAt||null;render();}
+ try{const result=await apiCall("GET");data=result.data||data;data.books ||= {"1":null,"2":null,"3":null};lastUpdated=result.updatedAt||null;render();await refreshChallenges();}
  catch(e){console.error(e);document.getElementById("announcementsList").innerHTML='<div class="empty">تعذر تحميل المحتوى الآن. يرجى تحديث الصفحة لاحقًا.</div>';}
 }
 async function save(){
@@ -163,9 +180,7 @@ function render(){
   } else el.textContent="ستظهر أسماء المتميزات هنا عند نشرها.";
  });
  document.getElementById("announcementsList").innerHTML=data.announcements.length?data.announcements.slice().reverse().map(a=>`<div class="resource-link">📢 ${esc(a)}</div>`).join(""):'<div class="empty">لا توجد إعلانات منشورة حاليًا.</div>';
- if(isAdmin)renderManageLists();
- let all=[];[1,2,3].forEach(g=>sections.forEach(s=>(data.links[g][s[0]]||[]).forEach(l=>all.push({...l,g,section:s[2]}))));
- document.getElementById("latestList").innerHTML=all.length?all.slice(-5).reverse().map(l=>`<a class="resource-link" href="${esc(l.url)}" target="_blank" rel="noopener">🔗 ${esc(l.title)} <small>— ${l.section}</small></a>`).join(""):'<div class="empty">لا توجد روابط منشورة حاليًا.</div>';
+ if(isAdmin){renderManageLists();refreshAdminChallenges();}
  const ticker=document.getElementById("tickerTrack");const base=["🌟 شاركي إبداعكِ وكوني من نجمات المنصة","💡 تعلّمي، جرّبي، وابتكري","🚀 مستقبلكِ الرقمي يبدأ من هنا"];ticker.innerHTML=[...base,...base].map(t=>`<span>${esc(t)}</span>`).join("");
  const search=document.getElementById("platformSearch");if(search&&search.value)searchPlatform(search.value);
 }
@@ -212,14 +227,14 @@ function showClass(g){
  sections.forEach(s=>{const box=document.getElementById(`links-${g}-${s[0]}`);const items=(data.links[g]&&data.links[g][s[0]])||[];box.innerHTML=items.length?items.map(l=>`<a class="resource-link" href="${esc(l.url)}" target="_blank" rel="noopener">↗ ${esc(l.title)}</a>`).join(""):'<div class="empty">لم تُنشر روابط في هذا القسم لهذا الصف بعد.</div>';});
  el.classList.add("active");el.scrollIntoView({behavior:"smooth",block:"start"});
 }
-function openAdmin(){document.getElementById("adminModal").classList.add("show");document.getElementById("adminArea").hidden=!isAdmin;document.getElementById("loginArea").style.display=isAdmin?"none":"block";document.getElementById("linkSection").innerHTML=sections.map(s=>`<option value="${s[0]}">${s[2]}</option>`).join("");const manageSection=document.getElementById("manageLinkSection");if(manageSection)manageSection.innerHTML=sections.map(s=>`<option value="${s[0]}">${s[2]}</option>`).join("");if(isAdmin)renderManageLists();}
+function openAdmin(){document.getElementById("adminModal").classList.add("show");document.getElementById("adminArea").hidden=!isAdmin;document.getElementById("loginArea").style.display=isAdmin?"none":"block";document.getElementById("linkSection").innerHTML=sections.map(s=>`<option value="${s[0]}">${s[2]}</option>`).join("");const manageSection=document.getElementById("manageLinkSection");if(manageSection)manageSection.innerHTML=sections.map(s=>`<option value="${s[0]}">${s[2]}</option>`).join("");if(isAdmin){renderManageLists();refreshAdminChallenges();}}
 function closeAdmin(){document.getElementById("adminModal").classList.remove("show")}
 async function loginAdmin(){
  const pass=document.getElementById("adminPassword").value;
  if(!pass){alert("أدخلي كلمة المرور.");return;}
  try{
   await apiCall("POST",{action:"login",password:pass});
-  isAdmin=true;document.getElementById("loginArea").style.display="none";document.getElementById("adminArea").hidden=false;document.getElementById("adminPassword").value="";renderManageLists();
+  isAdmin=true;document.getElementById("loginArea").style.display="none";document.getElementById("adminArea").hidden=false;document.getElementById("adminPassword").value="";renderManageLists();refreshAdminChallenges();
  }catch(e){alert("تعذر الدخول. تحققي من كلمة المرور وحاولي مرة أخرى.");}
 }
 async function logoutAdmin(){try{await apiCall("POST",{action:"logout"});}catch(e){}isAdmin=false;closeAdmin();}
@@ -228,10 +243,50 @@ async function deleteAnnouncement(i){if(!isAdmin||!Number.isInteger(i)||i<0||i>=
 async function addStudent(){if(!isAdmin)return;let n=document.getElementById("studentName").value.trim(),g=document.getElementById("studentGrade").value;if(!n)return;data.students[g].push(n);document.getElementById("studentName").value="";await save();}
 async function deleteStudent(g,i){if(!isAdmin||!['1','2','3'].includes(g)||!Number.isInteger(i)||i<0||i>=data.students[g].length)return;if(!confirm("هل تريدين حذف اسم هذه الطالبة من قائمة المتميزات؟"))return;data.students[g].splice(i,1);await save();}
 async function addLink(){if(!isAdmin)return;let g=document.getElementById("linkGrade").value,s=document.getElementById("linkSection").value,t=document.getElementById("linkTitle").value.trim(),u=document.getElementById("linkUrl").value.trim();if(!t||!u){alert("أكملي عنوان الرابط والرابط.");return;}try{let url=new URL(u);if(!["http:","https:"].includes(url.protocol))throw 0;}catch(e){alert("أدخلي رابطًا صحيحًا يبدأ بـ https://");return;}data.links[g][s]=data.links[g][s]||[];data.links[g][s].push({title:t,url:u});document.getElementById("linkTitle").value="";document.getElementById("linkUrl").value="";const mg=document.getElementById("manageLinkGrade"),ms=document.getElementById("manageLinkSection");if(mg)mg.value=g;if(ms)ms.value=s;await save();alert("تمت إضافة الرابط. يمكنك حذفه من قائمة إدارة الروابط أدناه.");}
-async function deleteLink(g,s,i){if(!isAdmin||!['1','2','3'].includes(g)||!sections.some(x=>x[0]===s)||!Number.isInteger(i)||i<0||i>=(data.links?.[g]?.[s]||[]).length)return;if(!confirm("هل تريدين حذف هذا الرابط؟ سيُحذف أيضًا من أحدث الإضافات."))return;data.links[g][s].splice(i,1);await save();}
+async function deleteLink(g,s,i){if(!isAdmin||!['1','2','3'].includes(g)||!sections.some(x=>x[0]===s)||!Number.isInteger(i)||i<0||i>=(data.links?.[g]?.[s]||[]).length)return;if(!confirm("هل تريدين حذف هذا الرابط من المنصة؟"))return;data.links[g][s].splice(i,1);await save();}
 async function saveBookUrl(){if(!isAdmin)return;const g=document.getElementById("bookGrade").value,t=document.getElementById("bookTitle").value.trim()||"الكتاب الإلكتروني",u=document.getElementById("bookUrl").value.trim();if(!u){alert("أدخلي رابط الكتاب.");return;}try{const url=new URL(u);if(!["http:","https:"].includes(url.protocol))throw 0;}catch(e){alert("أدخلي رابطًا صحيحًا يبدأ بـ https://");return;}data.books[g]={type:"url",title:t,url:u};await save();alert("تم حفظ رابط الكتاب لهذا الصف.");}
 async function uploadBookFile(){if(!isAdmin)return;const g=document.getElementById("bookGrade").value,t=document.getElementById("bookTitle").value.trim()||"الكتاب الإلكتروني",file=document.getElementById("bookFile").files[0];if(!file){alert("اختاري ملف PDF أولًا.");return;}if(file.size>4*1024*1024){alert("حجم الملف أكبر من 4 ميجابايت.");return;}const form=new FormData();form.append("grade",g);form.append("title",t);form.append("file",file);try{const r=await fetch(api,{method:"POST",body:form,credentials:"same-origin"});const out=await r.json().catch(()=>({}));if(!r.ok)throw new Error(out.error||"تعذر رفع الملف.");data.books[g]={type:"file",title:t};lastUpdated=out.updatedAt||new Date().toISOString();render();document.getElementById("bookFile").value="";alert("تم رفع الكتاب وحفظه للصف المحدد.");}catch(e){alert("لم يتم رفع الكتاب: "+e.message);}}
 async function deleteBook(){if(!isAdmin)return;const g=document.getElementById("bookGrade").value;if(!confirm("هل تريدين حذف كتاب هذا الصف؟"))return;try{const r=await fetch(`${api}?book=${g}`,{method:"DELETE",credentials:"same-origin"});const out=await r.json().catch(()=>({}));if(!r.ok)throw new Error(out.error||"تعذر الحذف.");data.books[g]=null;lastUpdated=out.updatedAt||new Date().toISOString();await save();alert("تم حذف كتاب هذا الصف.");}catch(e){alert("تعذر حذف الكتاب: "+e.message);}}
+
+let activeChallenges=[];let activeLeaderboardGrade="1";
+async function refreshChallenges(){
+ try{const r=await apiCall("GET");activeChallenges=r.challenges||[];renderChallenges();await refreshLeaderboard(activeLeaderboardGrade);if(isAdmin)await refreshAdminChallenges();}
+ catch(e){console.error(e);}
+}
+function renderChallenges(){
+ const grade=document.getElementById("challengeGrade").value;
+ const items=activeChallenges.filter(c=>c.grade===grade&&c.active);
+ const box=document.getElementById("challengeList");
+ if(!items.length){box.innerHTML='<div class="empty">لا يوجد تحدٍّ منشور لهذا الصف حاليًا.</div>';return;}
+ box.innerHTML=items.slice().reverse().map(c=>`<article class="challenge-question"><small style="color:var(--pink);font-weight:900">تحدٍّ نشط · ${esc(c.gradeLabel)}</small><h3>${esc(c.question)}</h3><div class="choice-list">${c.options.map((o,i)=>`<label class="choice"><input type="radio" name="answer-${c.id}" value="${i}"> <span>${esc(o)}</span></label>`).join("")}</div><button class="pill challenge-submit" onclick="submitChallenge('${c.id}')">إرسال الإجابة</button><div id="feedback-${c.id}" aria-live="polite"></div></article>`).join("");
+}
+async function submitChallenge(id){
+ const c=activeChallenges.find(x=>x.id===id);if(!c)return;
+ const name=document.getElementById("challengeName").value.trim(),grade=document.getElementById("challengeGrade").value,klass=document.getElementById("challengeClass").value.trim();
+ const chosen=document.querySelector(`input[name="answer-${id}"]:checked`);const feedback=document.getElementById(`feedback-${id}`);
+ if(!name||!klass){alert("اكتبي اسمكِ وفصلكِ أولًا.");return;}if(!chosen){alert("اختاري إجابة قبل الإرسال.");return;}
+ const btn=feedback.previousElementSibling; if(btn)btn.disabled=true;
+ try{const r=await apiCall("POST",{action:"submitAttempt",challengeId:id,name,grade,className:klass,answer:Number(chosen.value)});feedback.innerHTML=`<div class="feedback ${r.correct?'good':'bad'}">${r.correct?'🎉 إجابة صحيحة! حصلتِ على نقطة.':'🌷 ليست الإجابة الصحيحة هذه المرة.'}<br>${esc(r.explanation||'')}</div>`;document.querySelectorAll(`input[name="answer-${id}"]`).forEach(x=>x.disabled=true);if(btn)btn.textContent="تم تسجيل المحاولة";await refreshLeaderboard(grade);}
+ catch(e){if(btn)btn.disabled=false;feedback.innerHTML=`<div class="feedback bad">${esc(e.message||'تعذر تسجيل الإجابة.')}</div>`;}
+}
+async function refreshLeaderboard(grade){
+ activeLeaderboardGrade=grade;
+ try{const r=await apiCall("GET");const rows=(r.leaderboards||{})[grade]||[];const box=document.getElementById("leaderboardList");
+ if(!rows.length){box.innerHTML='<div class="empty">لا توجد نتائج لهذا الصف حتى الآن.</div>';return;}
+ const medals=['🥇','🥈','🥉'];const top=rows.slice(0,3);
+ box.innerHTML=`<div class="podium">${top.map((x,i)=>`<div>${medals[i]}<br>${esc(x.name)}<small>${x.points} نقطة</small></div>`).join("")}</div>${rows.map((x,i)=>`<div class="leader-row"><span class="leader-rank">${i>0&&x.points===rows[i-1].points?(rows[i-1]._rank||i):(x._rank=i+1)}</span><span><strong>${esc(x.name)}</strong><small style="display:block;color:var(--muted)">الفصل ${esc(x.className)}</small></span><span class="leader-points">${x.points} نقطة</span></div>`).join("")}`;
+ }catch(e){console.error(e);}
+}
+function showLeaderboard(grade,button){document.querySelectorAll(".leader-tabs button").forEach(b=>b.classList.remove("active"));button.classList.add("active");refreshLeaderboard(grade);}
+async function createChallenge(){
+ if(!isAdmin)return;const question=document.getElementById("newChallengeQuestion").value.trim();const options=[1,2,3,4].map(i=>document.getElementById(`challengeOption${i}`).value.trim()).filter(Boolean);const correct=Number(document.getElementById("challengeCorrect").value);const grade=document.getElementById("newChallengeGrade").value;const explanation=document.getElementById("challengeExplanation").value.trim();
+ if(!question||options.length<2||!explanation){alert("أكملي السؤال وخيارين على الأقل والتوضيح.");return;}if(correct>=options.length){alert("اختاري إجابة صحيحة من الخيارات المكتملة.");return;}
+ try{await apiCall("POST",{action:"createChallenge",question,options,correct,grade,explanation});["newChallengeQuestion","challengeOption1","challengeOption2","challengeOption3","challengeOption4","challengeExplanation"].forEach(id=>document.getElementById(id).value="");document.getElementById("challengeCorrect").value="0";await refreshChallenges();alert("تم نشر التحدي بنجاح.");}
+ catch(e){alert("تعذر نشر التحدي: "+e.message);}
+}
+async function refreshAdminChallenges(){const box=document.getElementById("adminChallengeList");if(!box)return;try{const r=await apiCall("GET",null,"?admin=1");const list=r.adminChallenges||[];box.innerHTML=list.length?list.slice().reverse().map(c=>`<div class="manage-item"><span><strong>${esc(c.question)}</strong><br><small>${esc(c.gradeLabel)} · ${c.active?'منشور':'منتهي'}</small></span>${c.active?`<button class="delete-btn" onclick="closeChallenge('${c.id}')">إنهاء</button>`:''}</div>`).join(""):'<div class="empty">لا توجد تحديات.</div>'; }catch(e){box.innerHTML='<div class="empty">تعذر تحميل إدارة التحديات.</div>';}}
+async function closeChallenge(id){if(!isAdmin||!confirm("إنهاء هذا التحدي؟ لن تستقبل المنصة إجابات جديدة عليه."))return;try{await apiCall("POST",{action:"closeChallenge",challengeId:id});await refreshChallenges();}catch(e){alert(e.message);}}
+
 loadData();
 
 </script>

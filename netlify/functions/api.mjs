@@ -81,7 +81,23 @@ export default async (request) => {
       const meta = await store.get(`book-${g}-meta`, { type: "json" });
       if (meta) data.books[g] = { type: "file", title: meta.title || "الكتاب الإلكتروني" };
     }
-    return json({ data, updatedAt: await store.get("updated-at") || null });
+    const challenges = await store.get("challenges", { type: "json" }) || [];
+    const attempts = await store.get("challenge-attempts", { type: "json" }) || [];
+    const publicChallenges = challenges.filter(c => c.active).map(({ correct, explanation, ...c }) => c);
+    const leaderboards = { "1": [], "2": [], "3": [] };
+    for (const grade of ["1", "2", "3"]) {
+      const totals = new Map();
+      for (const a of attempts.filter(x => x.grade === grade)) {
+        const key = `${a.nameKey}|${a.classKey}`;
+        const prior = totals.get(key) || { name: a.name, className: a.className, points: 0 };
+        prior.points += a.points;
+        totals.set(key, prior);
+      }
+      leaderboards[grade] = [...totals.values()].sort((a,b) => b.points-a.points || a.name.localeCompare(b.name, "ar")).slice(0, 10);
+    }
+    const response = { data, updatedAt: await store.get("updated-at") || null, challenges: publicChallenges, leaderboards };
+    if (url.searchParams.get("admin") === "1" && secret && validSession(request, secret)) response.adminChallenges = challenges;
+    return json(response);
   }
   let body = {};
   if (request.method === "POST" && (request.headers.get("content-type") || "").includes("application/json")) {
@@ -97,6 +113,47 @@ export default async (request) => {
     return json({ ok: true }, 200, { "Set-Cookie": `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${MAX_AGE}` });
   }
   if (request.method === "POST" && body.action === "logout") return json({ ok: true }, 200, { "Set-Cookie": cookieClear });
+
+  if (request.method === "POST" && body.action === "createChallenge") {
+    if (!secret || !validSession(request, secret)) return json({ error: "يلزم دخول المعلمة." }, 401);
+    const question = String(body.question || "").trim().slice(0, 500);
+    const options = Array.isArray(body.options) ? body.options.map(x => String(x || "").trim().slice(0, 180)).filter(Boolean).slice(0, 4) : [];
+    const correct = Number(body.correct), grade = String(body.grade || ""), explanation = String(body.explanation || "").trim().slice(0, 500);
+    if (!question || options.length < 2 || !Number.isInteger(correct) || correct < 0 || correct >= options.length || !["1","2","3"].includes(grade) || !explanation) return json({ error: "بيانات التحدي غير مكتملة." }, 400);
+    const challenges = await store.get("challenges", { type: "json" }) || [];
+    const challenge = { id: crypto.randomUUID(), question, options, correct, grade, gradeLabel: ({"1":"الأول المتوسط","2":"الثاني المتوسط","3":"الثالث المتوسط"})[grade], explanation, active: true, createdAt: updatedAt };
+    challenges.push(challenge);
+    await store.setJSON("challenges", challenges);
+    return json({ ok: true, id: challenge.id });
+  }
+  if (request.method === "POST" && body.action === "closeChallenge") {
+    if (!secret || !validSession(request, secret)) return json({ error: "يلزم دخول المعلمة." }, 401);
+    const challenges = await store.get("challenges", { type: "json" }) || [];
+    const challenge = challenges.find(c => c.id === String(body.challengeId || ""));
+    if (!challenge) return json({ error: "التحدي غير موجود." }, 404);
+    challenge.active = false;
+    await store.setJSON("challenges", challenges);
+    return json({ ok: true });
+  }
+  if (request.method === "POST" && body.action === "submitAttempt") {
+    const challengeId = String(body.challengeId || ""), grade = String(body.grade || "");
+    const name = String(body.name || "").trim().replace(/\s+/g, " ").slice(0, 80);
+    const className = String(body.className || "").trim().replace(/\s+/g, " ").slice(0, 30);
+    const answer = Number(body.answer);
+    if (!name || !className || !["1","2","3"].includes(grade) || !Number.isInteger(answer)) return json({ error: "أدخلي الاسم والصف والفصل واختاري إجابة." }, 400);
+    const normalize = value => value.normalize("NFKC").toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/\s+/g, " ").trim();
+    const challenges = await store.get("challenges", { type: "json" }) || [];
+    const challenge = challenges.find(c => c.id === challengeId && c.active && c.grade === grade);
+    if (!challenge) return json({ error: "هذا التحدي غير متاح حاليًا." }, 404);
+    if (answer < 0 || answer >= challenge.options.length) return json({ error: "الإجابة المحددة غير صالحة." }, 400);
+    const nameKey = normalize(name), classKey = normalize(className);
+    const attempts = await store.get("challenge-attempts", { type: "json" }) || [];
+    if (attempts.some(a => a.challengeId === challengeId && a.grade === grade && a.nameKey === nameKey && a.classKey === classKey)) return json({ error: "سبق لكِ المشاركة في هذا التحدي بهذه البيانات." }, 409);
+    const correct = answer === challenge.correct;
+    attempts.push({ challengeId, grade, name, className, nameKey, classKey, points: correct ? 1 : 0, createdAt: updatedAt });
+    await store.setJSON("challenge-attempts", attempts);
+    return json({ ok: true, correct, explanation: challenge.explanation, points: correct ? 1 : 0 });
+  }
 
   if (request.method === "POST" && (request.headers.get("content-type") || "").includes("multipart/form-data")) {
     if (!secret) return json({ error: "Server setup is incomplete. Add SESSION_SECRET with Functions scope, then redeploy." }, 503);
